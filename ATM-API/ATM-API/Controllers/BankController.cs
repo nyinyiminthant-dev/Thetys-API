@@ -13,10 +13,12 @@ namespace ATM_API.Controllers;
 public class BankController : ControllerBase
 {
     private readonly IBankService _bankService;
+    private readonly ILogger<BankController> _logger;
 
-    public BankController(IBankService bankService)
+    public BankController(IBankService bankService, ILogger<BankController> logger)
     {
         _bankService = bankService;
+        _logger = logger;
     }
 
 
@@ -62,7 +64,14 @@ public class BankController : ControllerBase
         }
         catch (Exception ex)
         {
-            return BadRequest(new ResponseModel { Message = ex.Message, Status = APIStatus.SystemError });
+            _logger.LogError(ex, "User registration failed.");
+            return StatusCode(
+                StatusCodes.Status500InternalServerError,
+                new ResponseModel
+                {
+                    Message = "Registration failed due to a server error.",
+                    Status = APIStatus.SystemError
+                });
         }
     }
 

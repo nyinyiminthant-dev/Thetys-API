@@ -19,7 +19,12 @@ namespace BAL.Shared
         {
             services.AddDbContextPool<DataContext>(options =>
             {
-                options.UseNpgsql(appSettings.ConnectionStrings);
+                options.UseNpgsql(
+                    appSettings.ConnectionStrings,
+                    npgsqlOptions => npgsqlOptions.EnableRetryOnFailure(
+                        maxRetryCount: 3,
+                        maxRetryDelay: TimeSpan.FromSeconds(5),
+                        errorCodesToAdd: null));
             });
 
 
