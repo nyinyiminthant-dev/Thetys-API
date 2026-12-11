@@ -15,6 +15,12 @@ var appSettings = new AppSettings();
 
 builder.Services.AddControllers();
 builder.Configuration.GetSection("AppSettings").Bind(appSettings);
+if (string.IsNullOrWhiteSpace(appSettings.ConnectionStrings))
+{
+    throw new InvalidOperationException(
+        "Database connection string is missing. Set the AppSettings__ConnectionStrings environment variable.");
+}
+
 builder.Services.Configure<AppSettings>(builder.Configuration.GetSection("AppSettings"));
 ServiceManager.SetServiceInfo(builder.Services, appSettings);
 builder.Services.AddScoped<CommonAuthentication>();
