@@ -28,12 +28,14 @@ public class UnitOfWork : IUnitOfWork
         AppSettings = appsettings.Value;
     }
 
-    public IUserRepository User { get; set; }
+    //public IUserRepository User { get; set; }
 
 
     public ITransactionRepository transaction { get; set; }
 
     public AppSettings AppSettings { get;  set; }
+
+    public IUserRepository User { get; set; }
 
     public void Dispose()
     {

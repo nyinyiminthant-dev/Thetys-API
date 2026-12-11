@@ -8,6 +8,8 @@ namespace MODEL.DTOs;
 
 public class AppSettings
 {
-    public string? ConnectionStrings { get; set; }
-    public string? LocalTestUrl { get; set; }
+
+    public string ConnectionStrings { get; set; } = string.Empty;
+
+    public string LocalTestUrl { get; set; } = string.Empty;
 }

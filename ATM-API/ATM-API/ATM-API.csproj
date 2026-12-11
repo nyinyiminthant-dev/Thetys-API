@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>ATM_API</RootNamespace>
+    <UserSecretsId>6cbda6bf-ccc9-4636-84b5-e530dbcd5260</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

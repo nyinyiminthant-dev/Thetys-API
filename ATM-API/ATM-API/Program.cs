@@ -76,7 +76,7 @@ builder.Services.AddAuthentication(options =>
 
 var app = builder.Build();
 
-app.UseAuthentication();
+
 
 if (app.Environment.IsDevelopment())
 {
@@ -86,7 +86,10 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseCors("MyCorsPolicy");
+
+app.UseAuthentication();
 app.UseAuthorization();
+
 
 app.MapControllers();
 

@@ -312,7 +312,7 @@ public class ATMService : IATMService
         try
         {
             string fromEmail = "nnyi37389@gmail.com";
-            string fromPassword = "jbrq aqmv ukix sfdv"; 
+            string fromPassword = "tdtu ueuz llrz kdnr"; 
 
             MailMessage mail = new MailMessage();
             mail.From = new MailAddress(fromEmail, "ATM System");
@@ -356,7 +356,7 @@ ATM System Support Team
         try
         {
             string fromEmail = "nnyi37389@gmail.com";
-            string fromPassword = "jbrq aqmv ukix sfdv"; 
+            string fromPassword = "tdtu ueuz llrz kdnr"; 
 
             MailMessage mail = new MailMessage();
             mail.From = new MailAddress(fromEmail, "ATM System");
