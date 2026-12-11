@@ -19,7 +19,7 @@ namespace BAL.Shared
         {
             services.AddDbContextPool<DataContext>(options =>
             {
-                options.UseSqlServer(appSettings.ConnectionStrings);
+                options.UseNpgsql(appSettings.ConnectionStrings);
             });
 
 

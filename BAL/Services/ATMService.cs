@@ -41,7 +41,7 @@ public class ATMService : IATMService
             AccountNumber = user.AccountNumber,
             Amount = user.Wallet,
             TransactionType = "Balance Inquiry",
-            TransactionDate = DateTime.Now
+            TransactionDate = DateTime.UtcNow
         };
 
         return response;
@@ -60,14 +60,14 @@ public class ATMService : IATMService
         }
 
         user.Wallet += amount;
-        user.UpdateAt = DateTime.Now;
+        user.UpdateAt = DateTime.UtcNow;
         _unitOfWork.User.Update(user);
         await _unitOfWork.SaveChangesAsync();
 
         var atm = new Transaction
         {
             TransactionType = "Deposit",
-            TransactionDate = DateTime.Now,
+            TransactionDate = DateTime.UtcNow,
             Amount = amount,
             AccountNumber = user.AccountNumber,
             Status = "Y",
@@ -113,7 +113,7 @@ public class ATMService : IATMService
         }
 
         user.Wallet -= amount;
-        user.UpdateAt = DateTime.Now;
+        user.UpdateAt = DateTime.UtcNow;
             
         _unitOfWork.User.Update(user);
 
@@ -123,7 +123,7 @@ public class ATMService : IATMService
         var atm = new Transaction
         {
             TransactionType = "Withdraw",
-            TransactionDate = DateTime.Now,
+            TransactionDate = DateTime.UtcNow,
             Amount = amount,
             AccountNumber = user.AccountNumber,
             Status = "Y",
@@ -168,8 +168,8 @@ public class ATMService : IATMService
         fromUser.Wallet -= amount;
         toUser.Wallet += amount;
 
-        fromUser.UpdateAt = DateTime.Now;
-        toUser.UpdateAt = DateTime.Now;
+        fromUser.UpdateAt = DateTime.UtcNow;
+        toUser.UpdateAt = DateTime.UtcNow;
 
         _unitOfWork.User.Update(fromUser);
         _unitOfWork.User.Update(toUser);
@@ -178,7 +178,7 @@ public class ATMService : IATMService
         var atm = new Transaction
         {
             TransactionType = "Transfer",
-            TransactionDate = DateTime.Now,
+            TransactionDate = DateTime.UtcNow,
             Amount = amount,
             FromAccount = fromUser.AccountNumber,
             ToAccount = toUser.AccountNumber,
@@ -228,7 +228,7 @@ public class ATMService : IATMService
                
         }
             
-        user.UpdateAt = DateTime.Now;
+        user.UpdateAt = DateTime.UtcNow;
         _unitOfWork.User.Update(user);
         await _unitOfWork.SaveChangesAsync();
         
@@ -328,7 +328,7 @@ Details:
 ----------------------
 Account Number: {accountNumber}
 Message: {message}
-Date: {DateTime.Now}
+Date: {DateTime.UtcNow}
 ----------------------
 
 If you did not authorize this transaction, please contact our support team immediately.
@@ -371,7 +371,7 @@ We would like to inform you that your ATM PIN has been successfully changed.
 Details:
 ----------------------
 Account Number: {accountNumber}
-Date and Time: {DateTime.Now}
+Date and Time: {DateTime.UtcNow}
 ----------------------
 
 If you did not request this change, please contact our customer support immediately to secure your account.

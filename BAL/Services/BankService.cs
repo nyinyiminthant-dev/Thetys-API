@@ -47,14 +47,14 @@ namespace BAL.Services
                 UserName = requestDTO.UserName,
                 Email = requestDTO.Email,
                 Password = hashedPassword,
-                CreateAt = DateTime.Now,
-                UpdateAt = DateTime.Now,
+                CreateAt = DateTime.UtcNow,
+                UpdateAt = DateTime.UtcNow,
                 Islock = "N",
                 AccountNumber = accountNuber,
                 PIN = 0,
                 Wallet = requestDTO.Wallet,                                                                                         
                 OTP = otpCode,
-                OTP_Exp = DateTime.Now.AddMinutes(5),
+                OTP_Exp = DateTime.UtcNow.AddMinutes(5),
                 Status = "N"
 
 
@@ -352,7 +352,7 @@ namespace BAL.Services
                 return model;
             }
 
-            if (user.OTP_Exp < DateTime.Now)
+            if (user.OTP_Exp < DateTime.UtcNow)
             {
                 model.IsSuccess = false;
                 model.Message = "OTP expired.";
@@ -364,7 +364,7 @@ namespace BAL.Services
 
             user.Status = "Y";
             user.OTP = null;
-            user.OTP_Exp = DateTime.Now;
+            user.OTP_Exp = DateTime.UtcNow;
             _unitOfWork.User.Update(user);
             var result = await _unitOfWork.SaveChangesAsync();
 
@@ -391,7 +391,7 @@ namespace BAL.Services
                 return model; 
             }
             
-            if (user.OTP_Exp > DateTime.Now)
+            if (user.OTP_Exp > DateTime.UtcNow)
             {
                 model.IsSuccess = false;
                 model.Message = "OTP already sent.";
@@ -417,8 +417,8 @@ namespace BAL.Services
 
             var newOtp = GenerateOTP();
             user.OTP = newOtp;
-            user.OTP_Exp = DateTime.Now.AddMinutes(5);
-            user.UpdateAt = DateTime.Now;
+            user.OTP_Exp = DateTime.UtcNow.AddMinutes(5);
+            user.UpdateAt = DateTime.UtcNow;
             
             _unitOfWork.User.Update(user);
             var result = await _unitOfWork.SaveChangesAsync();
